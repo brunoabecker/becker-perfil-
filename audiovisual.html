@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porto Sereno Audiovisual | Abertura e episódios</title>
+<meta name="description" content="Assista à abertura oficial e aos cinco episódios da microssérie Porto Sereno, de Bruno Becker.">
+<link rel="canonical" href="https://brunoabecker.github.io/becker-perfil-/audiovisual.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171d;color:#fff4e8;font:17px/1.6 system-ui,sans-serif}
+header,main,footer{width:min(1120px,90%);margin:auto}header,footer{padding:24px 0;border-bottom:1px solid #49545c}nav{display:flex;gap:12px 24px;flex-wrap:wrap}
+a{color:#ffd2a8;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:2px solid #ffd2a8;outline-offset:5px}
+.hero{margin:28px 0 42px;padding:clamp(24px,6vw,72px);border:1px solid #49545c;border-radius:22px;background:radial-gradient(ellipse at 82% 0,#824d43 0,transparent 58%),linear-gradient(130deg,#233845,#181f28)}
+h1,h2{font-family:Georgia,serif;line-height:1.04}h1{font-size:clamp(52px,11vw,124px);letter-spacing:-.06em;margin:.12em 0}h2{font-size:clamp(32px,5vw,52px)}p{max-width:62ch}.eyebrow{letter-spacing:.15em;text-transform:uppercase;font-size:.75rem;color:#ffd2a8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}.card{padding:22px;background:#1a2631;border:1px solid #49545c;border-radius:16px}.card h3{margin-top:0}.card p{color:#dee1e2}
+summary{cursor:pointer;color:#ffd2a8;font-weight:650;padding:8px 0}iframe{display:block;width:100%;height:520px;max-width:380px;margin:12px auto;border:0;border-radius:8px;background:#10171d}footer{margin-top:48px;border-bottom:0;border-top:1px solid #49545c}
+</style>
+</head>
+<body>
+<header><nav aria-label="Navegação"><a href="./">Bruno Becker</a><a href="./porto-sereno.html">Universo literário</a><a href="./portfolio.html">Portfólio profissional</a></nav></header>
+<main>
+<section class="hero"><p class="eyebrow">Microssérie vertical · Bruno Becker</p><h1>Porto Sereno</h1><p>Uma cidade costeira, uma partida sem explicação e segredos que ameaçam a história de Caio e Miguel.</p><nav aria-label="Vídeos da série"><a href="#abertura">Ver abertura</a><a href="#episodios">Ir aos episódios</a></nav></section>
+<section id="abertura"><h2>Abertura</h2>
+<article class="card"><h3>Abertura oficial</h3><p>Conheça o universo e os personagens da microssérie.</p><details data-reel="Dekd7HBx6zi"><summary>Abrir player</summary></details><a href="https://www.instagram.com/reel/Dekd7HBx6zi/" target="_blank" rel="noopener noreferrer">Assistir no Instagram</a></article>
+</section>
+<section id="episodios"><h2>Episódios do piloto</h2><p>Assista em ordem. Se o player pedir login, use o link direto para o Instagram.</p><div class="grid">
+<article class="card"><h3>Episódio 1 · Estreia</h3><p>Uma mensagem misteriosa põe Caio diante de uma escolha.</p><details data-reel="Df0WF-wxfzs"><summary>Abrir player</summary></details><a href="https://www.instagram.com/reel/Df0WF-wxfzs/" target="_blank" rel="noopener noreferrer">Assistir no Instagram</a></article>
+<article class="card"><h3>Episódio 2 · O futuro que não aconteceu</h3><p>Miguel tenta entender por que Caio foi embora.</p><details data-reel="DgQDDgIMppo"><summary>Abrir player</summary></details><a href="https://www.instagram.com/reel/DgQDDgIMppo/" target="_blank" rel="noopener noreferrer">Assistir no Instagram</a></article>
+<article class="card"><h3>Episódio 3</h3><p>Otávio procura Miguel, que recorre à mãe.</p><details data-reel="DgSrXxoxur4"><summary>Abrir player</summary></details><a href="https://www.instagram.com/reel/DgSrXxoxur4/" target="_blank" rel="noopener noreferrer">Assistir no Instagram</a></article>
+<article class="card"><h3>Episódio 4 · A ameaça</h3><p>Otávio deixa um aviso. Uma mensagem muda o rumo da história.</p><details data-reel="DgUmy6KxF2M"><summary>Abrir player</summary></details><a href="https://www.instagram.com/reel/DgUmy6KxF2M/" target="_blank" rel="noopener noreferrer">Assistir no Instagram</a></article>
+<article class="card"><h3>Episódio 5 · O preço do silêncio</h3><p>Lúcia sabe mais do que deveria.</p><details data-reel="DgVL3QPRLeH"><summary>Abrir player</summary></details><a href="https://www.instagram.com/reel/DgVL3QPRLeH/" target="_blank" rel="noopener noreferrer">Assistir no Instagram</a></article>
+</div></section>
+</main>
+<footer><a href="./#edicoes">Conheça os livros de Corações da Costa</a></footer>
+<script>
+document.querySelectorAll('details[data-reel]').forEach((panel) => {
+  panel.addEventListener('toggle', () => {
+    if (!panel.open) return;
+    document.querySelectorAll('details[data-reel][open]').forEach((other) => {
+      if (other !== panel) {
+        other.open = false;
+        other.querySelector('iframe')?.remove();
+      }
+    });
+    if (panel.querySelector('iframe')) return;
+    const player = document.createElement('iframe');
+    player.src = 'https://www.instagram.com/reel/' + panel.dataset.reel + '/embed/';
+    player.title = panel.closest('article').querySelector('h3').textContent;
+    player.allowFullscreen = true;
+    panel.append(player);
+  });
+});
+</script>
+</body>
+</html>
